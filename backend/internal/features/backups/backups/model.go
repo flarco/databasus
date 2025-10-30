@@ -1,8 +1,8 @@
 package backups
 
 import (
-	"postgresus-backend/internal/features/databases"
-	"postgresus-backend/internal/features/storages"
+	"databasus-backend/internal/features/databases"
+	"databasus-backend/internal/features/storages"
 	"time"
 
 	"github.com/google/uuid"

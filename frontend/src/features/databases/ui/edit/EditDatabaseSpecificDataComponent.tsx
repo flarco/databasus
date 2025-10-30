@@ -3,6 +3,8 @@ import { Button, Input, InputNumber, Select, Switch, Tooltip } from 'antd';
 import { useEffect, useState } from 'react';
 
 import {
+  type ClickhouseDatabase,
+  ClickhouseVersion,
   type Database,
   DatabaseType,
   type PostgresqlDatabase,
@@ -97,12 +99,20 @@ export const EditDatabaseSpecificDataComponent = ({
   if (!editingDatabase) return null;
 
   let isAllFieldsFilled = true;
-  if (!editingDatabase.postgresql?.version) isAllFieldsFilled = false;
-  if (!editingDatabase.postgresql?.host) isAllFieldsFilled = false;
-  if (!editingDatabase.postgresql?.port) isAllFieldsFilled = false;
-  if (!editingDatabase.postgresql?.username) isAllFieldsFilled = false;
-  if (!editingDatabase.postgresql?.password) isAllFieldsFilled = false;
-  if (!editingDatabase.postgresql?.database) isAllFieldsFilled = false;
+  if (editingDatabase.type === DatabaseType.POSTGRES) {
+    if (!editingDatabase.postgresql?.version) isAllFieldsFilled = false;
+    if (!editingDatabase.postgresql?.host) isAllFieldsFilled = false;
+    if (!editingDatabase.postgresql?.port) isAllFieldsFilled = false;
+    if (!editingDatabase.postgresql?.username) isAllFieldsFilled = false;
+    if (!editingDatabase.postgresql?.password) isAllFieldsFilled = false;
+    if (!editingDatabase.postgresql?.database) isAllFieldsFilled = false;
+  } else if (editingDatabase.type === DatabaseType.CLICKHOUSE) {
+    if (!editingDatabase.clickhouse?.version) isAllFieldsFilled = false;
+    if (!editingDatabase.clickhouse?.host) isAllFieldsFilled = false;
+    if (!editingDatabase.clickhouse?.port) isAllFieldsFilled = false;
+    if (!editingDatabase.clickhouse?.username) isAllFieldsFilled = false;
+    if (!editingDatabase.clickhouse?.password) isAllFieldsFilled = false;
+  }
 
   return (
     <div>
@@ -114,7 +124,8 @@ export const EditDatabaseSpecificDataComponent = ({
             setEditingDatabase({
               ...editingDatabase,
               type: v,
-              postgresql: {} as unknown as PostgresqlDatabase,
+              postgresql: v === DatabaseType.POSTGRES ? ({} as unknown as PostgresqlDatabase) : undefined,
+              clickhouse: v === DatabaseType.CLICKHOUSE ? ({} as unknown as ClickhouseDatabase) : undefined,
             } as Database);
 
             setIsConnectionTested(false);
@@ -122,7 +133,10 @@ export const EditDatabaseSpecificDataComponent = ({
           disabled={!!editingDatabase.id}
           size="small"
           className="max-w-[200px] grow"
-          options={[{ label: 'PostgreSQL', value: DatabaseType.POSTGRES }]}
+          options={[
+            { label: 'PostgreSQL', value: DatabaseType.POSTGRES },
+            { label: 'ClickHouse', value: DatabaseType.CLICKHOUSE },
+          ]}
           placeholder="Select database type"
         />
       </div>
@@ -278,6 +292,165 @@ export const EditDatabaseSpecificDataComponent = ({
                 setEditingDatabase({
                   ...editingDatabase,
                   postgresql: { ...editingDatabase.postgresql, isHttps: checked },
+                });
+                setIsConnectionTested(false);
+              }}
+              size="small"
+            />
+          </div>
+        </>
+      )}
+
+      {editingDatabase.type === DatabaseType.CLICKHOUSE && (
+        <>
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">CH version</div>
+
+            <Select
+              value={editingDatabase.clickhouse?.version}
+              onChange={(v) => {
+                if (!editingDatabase.clickhouse) return;
+
+                setEditingDatabase({
+                  ...editingDatabase,
+                  clickhouse: {
+                    ...editingDatabase.clickhouse,
+                    version: v as ClickhouseVersion,
+                  },
+                });
+                setIsConnectionTested(false);
+              }}
+              size="small"
+              className="max-w-[200px] grow"
+              placeholder="Select CH version"
+              options={[
+                { label: '22.3', value: ClickhouseVersion.ClickhouseVersion22_3 },
+                { label: '22.8', value: ClickhouseVersion.ClickhouseVersion22_8 },
+                { label: '23.3', value: ClickhouseVersion.ClickhouseVersion23_3 },
+                { label: '23.8', value: ClickhouseVersion.ClickhouseVersion23_8 },
+                { label: '24.3', value: ClickhouseVersion.ClickhouseVersion24_3 },
+              ]}
+            />
+
+            {isShowDbVersionHint && (
+              <Tooltip
+                className="cursor-pointer"
+                title="Please select the version of ClickHouse you are backing up now. You will be able to restore backup to the same version or higher"
+              >
+                <InfoCircleOutlined className="ml-2" style={{ color: 'gray' }} />
+              </Tooltip>
+            )}
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">Host</div>
+            <Input
+              value={editingDatabase.clickhouse?.host}
+              onChange={(e) => {
+                if (!editingDatabase.clickhouse) return;
+
+                setEditingDatabase({
+                  ...editingDatabase,
+                  clickhouse: {
+                    ...editingDatabase.clickhouse,
+                    host: e.target.value.trim().replace('https://', '').replace('http://', ''),
+                  },
+                });
+              }}
+              size="small"
+              className="max-w-[200px] grow"
+              placeholder="Enter CH host"
+            />
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">Port</div>
+            <InputNumber
+              type="number"
+              value={editingDatabase.clickhouse?.port}
+              onChange={(e) => {
+                if (!editingDatabase.clickhouse || e === null) return;
+
+                setEditingDatabase({
+                  ...editingDatabase,
+                  clickhouse: { ...editingDatabase.clickhouse, port: e },
+                });
+                setIsConnectionTested(false);
+              }}
+              size="small"
+              className="max-w-[200px] grow"
+              placeholder="Enter CH port"
+            />
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">Username</div>
+            <Input
+              value={editingDatabase.clickhouse?.username}
+              onChange={(e) => {
+                if (!editingDatabase.clickhouse) return;
+
+                setEditingDatabase({
+                  ...editingDatabase,
+                  clickhouse: { ...editingDatabase.clickhouse, username: e.target.value.trim() },
+                });
+              }}
+              size="small"
+              className="max-w-[200px] grow"
+              placeholder="Enter CH username"
+            />
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">Password</div>
+            <Input.Password
+              value={editingDatabase.clickhouse?.password}
+              onChange={(e) => {
+                if (!editingDatabase.clickhouse) return;
+
+                setEditingDatabase({
+                  ...editingDatabase,
+                  clickhouse: { ...editingDatabase.clickhouse, password: e.target.value.trim() },
+                });
+                setIsConnectionTested(false);
+              }}
+              size="small"
+              className="max-w-[200px] grow"
+              placeholder="Enter CH password"
+            />
+          </div>
+
+          {isShowDbName && (
+            <div className="mb-1 flex w-full items-center">
+              <div className="min-w-[150px]">DB name</div>
+              <Input
+                value={editingDatabase.clickhouse?.database}
+                onChange={(e) => {
+                  if (!editingDatabase.clickhouse) return;
+
+                  setEditingDatabase({
+                    ...editingDatabase,
+                    clickhouse: { ...editingDatabase.clickhouse, database: e.target.value.trim() },
+                  });
+                  setIsConnectionTested(false);
+                }}
+                size="small"
+                className="max-w-[200px] grow"
+                placeholder="Enter CH database name (optional)"
+              />
+            </div>
+          )}
+
+          <div className="mb-3 flex w-full items-center">
+            <div className="min-w-[150px]">Use Secure Connection</div>
+            <Switch
+              checked={editingDatabase.clickhouse?.isSecure}
+              onChange={(checked) => {
+                if (!editingDatabase.clickhouse) return;
+
+                setEditingDatabase({
+                  ...editingDatabase,
+                  clickhouse: { ...editingDatabase.clickhouse, isSecure: checked },
                 });
                 setIsConnectionTested(false);
               }}

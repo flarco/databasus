@@ -10,7 +10,7 @@ export function AuthNavbarComponent() {
 
         <div className="text-xl font-bold">
           <a href="https://postgresus.com" className="text-black" target="_blank" rel="noreferrer">
-            Postgresus
+            Databasus
           </a>
         </div>
       </div>
@@ -27,11 +27,11 @@ export function AuthNavbarComponent() {
 
         <div className="mt-1">
           <GitHubButton
-            href="https://github.com/RostislavDugin/postgresus"
+            href="https://github.com/flarco/databasus"
             data-icon="octicon-star"
             data-size="large"
             data-show-count="true"
-            aria-label="Star RostislavDugin/postgresus on GitHub"
+            aria-label="Star flarco/databasus on GitHub"
           >
             &nbsp;Star on GitHub
           </GitHubButton>

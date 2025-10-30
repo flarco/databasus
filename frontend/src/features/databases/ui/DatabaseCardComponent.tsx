@@ -28,6 +28,9 @@ export const DatabaseCardComponent = ({
   if (database.type === DatabaseType.POSTGRES) {
     databaseIcon = '/icons/databases/postgresql.svg';
     databaseType = 'PostgreSQL';
+  } else if (database.type === DatabaseType.CLICKHOUSE) {
+    databaseIcon = '/icons/databases/clickhouse.svg';
+    databaseType = 'ClickHouse';
   }
 
   useEffect(() => {

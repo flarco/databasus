@@ -1,8 +1,8 @@
 package storages
 
 import (
+	users_models "databasus-backend/internal/features/users/models"
 	"errors"
-	users_models "postgresus-backend/internal/features/users/models"
 
 	"github.com/google/uuid"
 )

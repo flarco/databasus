@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"postgresus-backend/internal/features/databases"
-	healthcheck_config "postgresus-backend/internal/features/healthcheck/config"
-	"postgresus-backend/internal/features/notifiers"
-	"postgresus-backend/internal/features/storages"
-	"postgresus-backend/internal/features/users"
+	"databasus-backend/internal/features/databases"
+	healthcheck_config "databasus-backend/internal/features/healthcheck/config"
+	"databasus-backend/internal/features/notifiers"
+	"databasus-backend/internal/features/storages"
+	"databasus-backend/internal/features/users"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/mock"

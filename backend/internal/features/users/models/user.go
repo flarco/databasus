@@ -1,7 +1,7 @@
 package users_models
 
 import (
-	user_enums "postgresus-backend/internal/features/users/enums"
+	user_enums "databasus-backend/internal/features/users/enums"
 	"time"
 
 	"github.com/google/uuid"

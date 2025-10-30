@@ -1,10 +1,11 @@
 package databases
 
 import (
+	"databasus-backend/internal/features/databases/databases/clickhouse"
+	"databasus-backend/internal/features/databases/databases/postgresql"
+	"databasus-backend/internal/features/notifiers"
 	"errors"
 	"log/slog"
-	"postgresus-backend/internal/features/databases/databases/postgresql"
-	"postgresus-backend/internal/features/notifiers"
 	"time"
 
 	"github.com/google/uuid"
@@ -17,6 +18,7 @@ type Database struct {
 	Type   DatabaseType `json:"type"   gorm:"column:type;type:text;not null"`
 
 	Postgresql *postgresql.PostgresqlDatabase `json:"postgresql,omitempty" gorm:"foreignKey:DatabaseID"`
+	ClickHouse *clickhouse.ClickHouseDatabase `json:"clickhouse,omitempty" gorm:"foreignKey:DatabaseID"`
 
 	Notifiers []notifiers.Notifier `json:"notifiers" gorm:"many2many:database_notifiers;"`
 
@@ -40,6 +42,12 @@ func (d *Database) Validate() error {
 		}
 
 		return d.Postgresql.Validate()
+	case DatabaseTypeClickHouse:
+		if d.ClickHouse == nil {
+			return errors.New("clickhouse database is required")
+		}
+
+		return d.ClickHouse.Validate()
 	default:
 		return errors.New("invalid database type: " + string(d.Type))
 	}
@@ -61,6 +69,8 @@ func (d *Database) getSpecificDatabase() DatabaseConnector {
 	switch d.Type {
 	case DatabaseTypePostgres:
 		return d.Postgresql
+	case DatabaseTypeClickHouse:
+		return d.ClickHouse
 	}
 
 	panic("invalid database type: " + string(d.Type))

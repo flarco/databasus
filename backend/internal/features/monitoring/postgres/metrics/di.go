@@ -1,8 +1,8 @@
 package postgres_monitoring_metrics
 
 import (
-	"postgresus-backend/internal/features/databases"
-	"postgresus-backend/internal/features/users"
+	"databasus-backend/internal/features/databases"
+	"databasus-backend/internal/features/users"
 )
 
 var metricsRepository = &PostgresMonitoringMetricRepository{}

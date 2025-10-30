@@ -1,11 +1,12 @@
 package databases
 
 import (
+	"databasus-backend/internal/features/databases/databases/clickhouse"
+	"databasus-backend/internal/features/databases/databases/postgresql"
+	"databasus-backend/internal/features/notifiers"
+	users_models "databasus-backend/internal/features/users/models"
 	"errors"
 	"log/slog"
-	"postgresus-backend/internal/features/databases/databases/postgresql"
-	"postgresus-backend/internal/features/notifiers"
-	users_models "postgresus-backend/internal/features/users/models"
 	"time"
 
 	"github.com/google/uuid"
@@ -265,6 +266,20 @@ func (s *DatabaseService) CopyDatabase(
 				Password:   existingDatabase.Postgresql.Password,
 				Database:   existingDatabase.Postgresql.Database,
 				IsHttps:    existingDatabase.Postgresql.IsHttps,
+			}
+		}
+	case DatabaseTypeClickHouse:
+		if existingDatabase.ClickHouse != nil {
+			newDatabase.ClickHouse = &clickhouse.ClickHouseDatabase{
+				ID:         uuid.Nil,
+				DatabaseID: nil,
+				Version:    existingDatabase.ClickHouse.Version,
+				Host:       existingDatabase.ClickHouse.Host,
+				Port:       existingDatabase.ClickHouse.Port,
+				Username:   existingDatabase.ClickHouse.Username,
+				Password:   existingDatabase.ClickHouse.Password,
+				Database:   existingDatabase.ClickHouse.Database,
+				IsSecure:   existingDatabase.ClickHouse.IsSecure,
 			}
 		}
 	}

@@ -1,13 +1,13 @@
 package storages
 
 import (
+	google_drive_storage "databasus-backend/internal/features/storages/models/google_drive"
+	local_storage "databasus-backend/internal/features/storages/models/local"
+	nas_storage "databasus-backend/internal/features/storages/models/nas"
+	s3_storage "databasus-backend/internal/features/storages/models/s3"
 	"errors"
 	"io"
 	"log/slog"
-	google_drive_storage "postgresus-backend/internal/features/storages/models/google_drive"
-	local_storage "postgresus-backend/internal/features/storages/models/local"
-	nas_storage "postgresus-backend/internal/features/storages/models/nas"
-	s3_storage "postgresus-backend/internal/features/storages/models/s3"
 
 	"github.com/google/uuid"
 )

@@ -1,10 +1,10 @@
 package storages
 
 import (
+	local_storage "databasus-backend/internal/features/storages/models/local"
+	"databasus-backend/internal/features/users"
+	test_utils "databasus-backend/internal/util/testing"
 	"net/http"
-	local_storage "postgresus-backend/internal/features/storages/models/local"
-	"postgresus-backend/internal/features/users"
-	test_utils "postgresus-backend/internal/util/testing"
 	"testing"
 
 	"github.com/gin-gonic/gin"

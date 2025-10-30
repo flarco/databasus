@@ -1,10 +1,10 @@
 package postgres_monitoring_collectors
 
 import (
-	"postgresus-backend/internal/features/databases"
-	postgres_monitoring_metrics "postgresus-backend/internal/features/monitoring/postgres/metrics"
-	postgres_monitoring_settings "postgresus-backend/internal/features/monitoring/postgres/settings"
-	"postgresus-backend/internal/util/logger"
+	"databasus-backend/internal/features/databases"
+	postgres_monitoring_metrics "databasus-backend/internal/features/monitoring/postgres/metrics"
+	postgres_monitoring_settings "databasus-backend/internal/features/monitoring/postgres/settings"
+	"databasus-backend/internal/util/logger"
 	"sync"
 )
 

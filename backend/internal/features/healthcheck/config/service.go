@@ -1,10 +1,10 @@
 package healthcheck_config
 
 import (
+	"databasus-backend/internal/features/databases"
+	users_models "databasus-backend/internal/features/users/models"
 	"errors"
 	"log/slog"
-	"postgresus-backend/internal/features/databases"
-	users_models "postgresus-backend/internal/features/users/models"
 
 	"github.com/google/uuid"
 )

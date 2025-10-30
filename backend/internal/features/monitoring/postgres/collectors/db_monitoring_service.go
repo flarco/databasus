@@ -2,13 +2,13 @@ package postgres_monitoring_collectors
 
 import (
 	"context"
+	"databasus-backend/internal/config"
+	"databasus-backend/internal/features/databases"
+	"databasus-backend/internal/features/databases/databases/postgresql"
+	postgres_monitoring_metrics "databasus-backend/internal/features/monitoring/postgres/metrics"
+	postgres_monitoring_settings "databasus-backend/internal/features/monitoring/postgres/settings"
 	"fmt"
 	"log/slog"
-	"postgresus-backend/internal/config"
-	"postgresus-backend/internal/features/databases"
-	"postgresus-backend/internal/features/databases/databases/postgresql"
-	postgres_monitoring_metrics "postgresus-backend/internal/features/monitoring/postgres/metrics"
-	postgres_monitoring_settings "postgresus-backend/internal/features/monitoring/postgres/settings"
 	"sync"
 	"sync/atomic"
 	"time"

@@ -1,7 +1,7 @@
 package usecases_postgresql
 
 import (
-	"postgresus-backend/internal/util/logger"
+	"databasus-backend/internal/util/logger"
 )
 
 var createPostgresqlBackupUsecase = &CreatePostgresqlBackupUsecase{

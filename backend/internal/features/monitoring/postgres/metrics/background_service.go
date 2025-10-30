@@ -1,8 +1,8 @@
 package postgres_monitoring_metrics
 
 import (
-	"postgresus-backend/internal/config"
-	"postgresus-backend/internal/util/logger"
+	"databasus-backend/internal/config"
+	"databasus-backend/internal/util/logger"
 	"time"
 )
 

@@ -1,8 +1,8 @@
 package notifiers
 
 import (
-	"postgresus-backend/internal/features/users"
-	"postgresus-backend/internal/util/logger"
+	"databasus-backend/internal/features/users"
+	"databasus-backend/internal/util/logger"
 )
 
 var notifierRepository = &NotifierRepository{}

@@ -1,10 +1,10 @@
 package postgres_monitoring_settings
 
 import (
+	"databasus-backend/internal/features/databases"
+	users_models "databasus-backend/internal/features/users/models"
+	"databasus-backend/internal/util/logger"
 	"errors"
-	"postgresus-backend/internal/features/databases"
-	users_models "postgresus-backend/internal/features/users/models"
-	"postgresus-backend/internal/util/logger"
 
 	"github.com/google/uuid"
 )

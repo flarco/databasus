@@ -1,9 +1,9 @@
 package healthcheck_config
 
 import (
-	"postgresus-backend/internal/features/databases"
-	"postgresus-backend/internal/features/users"
-	"postgresus-backend/internal/util/logger"
+	"databasus-backend/internal/features/databases"
+	"databasus-backend/internal/features/users"
+	"databasus-backend/internal/util/logger"
 )
 
 var healthcheckConfigRepository = &HealthcheckConfigRepository{}

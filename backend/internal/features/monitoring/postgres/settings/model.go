@@ -1,8 +1,8 @@
 package postgres_monitoring_settings
 
 import (
-	"postgresus-backend/internal/features/databases"
-	"postgresus-backend/internal/util/tools"
+	"databasus-backend/internal/features/databases"
+	"databasus-backend/internal/util/tools"
 	"strings"
 
 	"github.com/google/uuid"

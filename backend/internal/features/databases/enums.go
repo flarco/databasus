@@ -3,7 +3,8 @@ package databases
 type DatabaseType string
 
 const (
-	DatabaseTypePostgres DatabaseType = "POSTGRES"
+	DatabaseTypePostgres   DatabaseType = "POSTGRES"
+	DatabaseTypeClickHouse DatabaseType = "CLICKHOUSE"
 )
 
 type HealthStatus string

@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"runtime"
 
-	env_utils "postgresus-backend/internal/util/env"
+	env_utils "databasus-backend/internal/util/env"
 )
 
 // GetPostgresqlExecutable returns the full path to a specific PostgreSQL executable

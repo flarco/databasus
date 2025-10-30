@@ -5,7 +5,12 @@ import dayjs from 'dayjs';
 import { useEffect, useRef, useState } from 'react';
 
 import type { Backup } from '../../../entity/backups';
-import { type Database, DatabaseType, type PostgresqlDatabase } from '../../../entity/databases';
+import {
+  type ClickhouseDatabase,
+  type Database,
+  DatabaseType,
+  type PostgresqlDatabase,
+} from '../../../entity/databases';
 import { type Restore, RestoreStatus, restoreApi } from '../../../entity/restores';
 import { getUserTimeFormat } from '../../../shared/time';
 import { EditDatabaseSpecificDataComponent } from '../../databases/ui/edit/EditDatabaseSpecificDataComponent';
@@ -25,6 +30,14 @@ export const RestoresComponent = ({ database, backup }: Props) => {
           port: undefined,
           password: undefined,
         } as unknown as PostgresqlDatabase)
+      : undefined,
+    clickhouse: database.clickhouse
+      ? ({
+          ...database.clickhouse,
+          host: undefined,
+          port: undefined,
+          password: undefined,
+        } as unknown as ClickhouseDatabase)
       : undefined,
   });
 
@@ -58,7 +71,8 @@ export const RestoresComponent = ({ database, backup }: Props) => {
     try {
       await restoreApi.restoreBackup({
         backupId: backup.id,
-        postgresql: editingDatabase.postgresql as PostgresqlDatabase,
+        postgresql: editingDatabase.postgresql,
+        clickhouse: editingDatabase.clickhouse,
       });
       await loadRestores();
 
@@ -84,7 +98,7 @@ export const RestoresComponent = ({ database, backup }: Props) => {
   );
 
   if (isShowRestore) {
-    if (database.type === DatabaseType.POSTGRES) {
+    if (database.type === DatabaseType.POSTGRES || database.type === DatabaseType.CLICKHOUSE) {
       return (
         <>
           <div className="my-5 text-sm">

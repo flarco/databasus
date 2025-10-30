@@ -1,9 +1,10 @@
 package models
 
 import (
-	"postgresus-backend/internal/features/backups/backups"
-	"postgresus-backend/internal/features/databases/databases/postgresql"
-	"postgresus-backend/internal/features/restores/enums"
+	"databasus-backend/internal/features/backups/backups"
+	"databasus-backend/internal/features/databases/databases/clickhouse"
+	"databasus-backend/internal/features/databases/databases/postgresql"
+	"databasus-backend/internal/features/restores/enums"
 	"time"
 
 	"github.com/google/uuid"
@@ -17,6 +18,7 @@ type Restore struct {
 	Backup   *backups.Backup
 
 	Postgresql *postgresql.PostgresqlDatabase `json:"postgresql,omitempty" gorm:"foreignKey:RestoreID"`
+	ClickHouse *clickhouse.ClickHouseDatabase `json:"clickhouse,omitempty" gorm:"foreignKey:RestoreID"`
 
 	FailMessage *string `json:"failMessage" gorm:"column:fail_message"`
 

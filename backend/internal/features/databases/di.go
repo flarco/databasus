@@ -1,9 +1,9 @@
 package databases
 
 import (
-	"postgresus-backend/internal/features/notifiers"
-	"postgresus-backend/internal/features/users"
-	"postgresus-backend/internal/util/logger"
+	"databasus-backend/internal/features/notifiers"
+	"databasus-backend/internal/features/users"
+	"databasus-backend/internal/util/logger"
 )
 
 var databaseRepository = &DatabaseRepository{}

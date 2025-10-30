@@ -1,11 +1,11 @@
 package postgres_monitoring_metrics
 
 import (
-	"postgresus-backend/internal/features/databases"
-	"postgresus-backend/internal/features/notifiers"
-	"postgresus-backend/internal/features/storages"
-	"postgresus-backend/internal/features/users"
-	users_models "postgresus-backend/internal/features/users/models"
+	"databasus-backend/internal/features/databases"
+	"databasus-backend/internal/features/notifiers"
+	"databasus-backend/internal/features/storages"
+	"databasus-backend/internal/features/users"
+	users_models "databasus-backend/internal/features/users/models"
 	"testing"
 	"time"
 

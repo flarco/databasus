@@ -1,7 +1,7 @@
 package storages
 
 import (
-	"postgresus-backend/internal/features/users"
+	"databasus-backend/internal/features/users"
 )
 
 var storageRepository = &StorageRepository{}

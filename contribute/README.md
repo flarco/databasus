@@ -92,7 +92,7 @@ Notifications flow:
 
 Extra:
 
-- add HTTPS for Postgresus
+- add HTTPS for Databasus
 - add simple SQL queries via UI
 - add support of Kubernetes Helm
 - create pretty website like rybbit.io with demo

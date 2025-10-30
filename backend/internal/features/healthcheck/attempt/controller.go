@@ -1,8 +1,8 @@
 package healthcheck_attempt
 
 import (
+	"databasus-backend/internal/features/users"
 	"net/http"
-	"postgresus-backend/internal/features/users"
 	"time"
 
 	"github.com/gin-gonic/gin"

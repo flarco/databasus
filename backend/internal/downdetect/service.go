@@ -1,7 +1,7 @@
 package downdetect
 
 import (
-	"postgresus-backend/internal/storage"
+	"databasus-backend/internal/storage"
 )
 
 type DowndetectService struct {

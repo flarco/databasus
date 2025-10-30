@@ -1,9 +1,9 @@
 package notifiers
 
 import (
+	users_models "databasus-backend/internal/features/users/models"
 	"errors"
 	"log/slog"
-	users_models "postgresus-backend/internal/features/users/models"
 
 	"github.com/google/uuid"
 )

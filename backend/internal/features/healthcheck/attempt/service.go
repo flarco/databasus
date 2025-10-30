@@ -1,9 +1,9 @@
 package healthcheck_attempt
 
 import (
+	"databasus-backend/internal/features/databases"
+	users_models "databasus-backend/internal/features/users/models"
 	"errors"
-	"postgresus-backend/internal/features/databases"
-	users_models "postgresus-backend/internal/features/users/models"
 	"time"
 
 	"github.com/google/uuid"

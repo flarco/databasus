@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { type BackupConfig, backupConfigApi, backupsApi } from '../../../entity/backups';
 import {
+  type ClickhouseDatabase,
   type Database,
   DatabaseType,
   Period,

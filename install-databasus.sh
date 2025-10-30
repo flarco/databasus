@@ -7,7 +7,7 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 # Set up logging
-LOG_FILE="/var/log/postgresus-install.log"
+LOG_FILE="/var/log/databasus-install.log"
 INSTALL_DIR="/opt/postgresus"
 
 log() {
@@ -63,11 +63,11 @@ version: "3"
 services:
   postgresus:
     container_name: postgresus
-    image: rostislavdugin/postgresus:latest
+    image: flarco/databasus:latest
     ports:
       - "4005:4005"
     volumes:
-      - ./postgresus-data:/postgresus-data
+      - ./databasus-data:/databasus-data
     restart: unless-stopped
 EOF
 log "docker-compose.yml created successfully"
@@ -78,8 +78,8 @@ cd "$INSTALL_DIR"
 docker compose up -d
 log "PostgresUS started successfully"
 
-log "Postgresus installation completed successfully!"
+log "Databasus installation completed successfully!"
 log "-------------------------------------------"
 log "To launch:"
 log "> cd $INSTALL_DIR && docker compose up -d"
-log "Access Postgresus at: http://localhost:4005"
+log "Access Databasus at: http://localhost:4005"

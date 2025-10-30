@@ -1,18 +1,18 @@
 package restores
 
 import (
+	"databasus-backend/internal/features/backups/backups"
+	backups_config "databasus-backend/internal/features/backups/config"
+	"databasus-backend/internal/features/databases"
+	"databasus-backend/internal/features/restores/enums"
+	"databasus-backend/internal/features/restores/models"
+	"databasus-backend/internal/features/restores/usecases"
+	"databasus-backend/internal/features/storages"
+	users_models "databasus-backend/internal/features/users/models"
+	"databasus-backend/internal/util/tools"
 	"errors"
 	"fmt"
 	"log/slog"
-	"postgresus-backend/internal/features/backups/backups"
-	backups_config "postgresus-backend/internal/features/backups/config"
-	"postgresus-backend/internal/features/databases"
-	"postgresus-backend/internal/features/restores/enums"
-	"postgresus-backend/internal/features/restores/models"
-	"postgresus-backend/internal/features/restores/usecases"
-	"postgresus-backend/internal/features/storages"
-	users_models "postgresus-backend/internal/features/users/models"
-	"postgresus-backend/internal/util/tools"
 	"time"
 
 	"github.com/google/uuid"
@@ -84,19 +84,40 @@ func (s *RestoreService) RestoreBackupWithAuth(
 		return err
 	}
 
-	fmt.Printf(
-		"restore from %s to %s\n",
-		backupDatabase.Postgresql.Version,
-		requestDTO.PostgresqlDatabase.Version,
-	)
+	// Version validation for PostgreSQL
+	if backup.Database.Type == databases.DatabaseTypePostgres {
+		fmt.Printf(
+			"restore from %s to %s\n",
+			backupDatabase.Postgresql.Version,
+			requestDTO.PostgresqlDatabase.Version,
+		)
 
-	if tools.IsBackupDbVersionHigherThanRestoreDbVersion(
-		backupDatabase.Postgresql.Version,
-		requestDTO.PostgresqlDatabase.Version,
-	) {
-		return errors.New(`backup database version is higher than restore database version. ` +
-			`Should be restored to the same version as the backup database or higher. ` +
-			`For example, you can restore PG 15 backup to PG 15, 16 or higher. But cannot restore to 14 and lower`)
+		if tools.IsBackupDbVersionHigherThanRestoreDbVersion(
+			backupDatabase.Postgresql.Version,
+			requestDTO.PostgresqlDatabase.Version,
+		) {
+			return errors.New(`backup database version is higher than restore database version. ` +
+				`Should be restored to the same version as the backup database or higher. ` +
+				`For example, you can restore PG 15 backup to PG 15, 16 or higher. But cannot restore to 14 and lower`)
+		}
+	}
+
+	// Version validation for ClickHouse
+	if backup.Database.Type == databases.DatabaseTypeClickHouse {
+		fmt.Printf(
+			"restore from %s to %s\n",
+			backupDatabase.ClickHouse.Version,
+			requestDTO.ClickHouseDatabase.Version,
+		)
+
+		if tools.IsBackupClickHouseVersionHigherThanRestoreVersion(
+			backupDatabase.ClickHouse.Version,
+			requestDTO.ClickHouseDatabase.Version,
+		) {
+			return errors.New(`backup database version is higher than restore database version. ` +
+				`Should be restored to the same version as the backup database or higher. ` +
+				`For example, you can restore ClickHouse 22.8 backup to 22.8, 23.3 or higher. But cannot restore to 22.3 and lower`)
+		}
 	}
 
 	go func() {
@@ -119,6 +140,12 @@ func (s *RestoreService) RestoreBackup(
 	if backup.Database.Type == databases.DatabaseTypePostgres {
 		if requestDTO.PostgresqlDatabase == nil {
 			return errors.New("postgresql database is required")
+		}
+	}
+
+	if backup.Database.Type == databases.DatabaseTypeClickHouse {
+		if requestDTO.ClickHouseDatabase == nil {
+			return errors.New("clickhouse database is required")
 		}
 	}
 
@@ -146,6 +173,17 @@ func (s *RestoreService) RestoreBackup(
 		restore.Postgresql = requestDTO.PostgresqlDatabase
 
 		// Save the restore again to include the postgresql database
+		if err := s.restoreRepository.Save(&restore); err != nil {
+			return err
+		}
+	}
+
+	// Set the RestoreID on the ClickHouse database and save it
+	if requestDTO.ClickHouseDatabase != nil {
+		requestDTO.ClickHouseDatabase.RestoreID = &restore.ID
+		restore.ClickHouse = requestDTO.ClickHouseDatabase
+
+		// Save the restore again to include the clickhouse database
 		if err := s.restoreRepository.Save(&restore); err != nil {
 			return err
 		}

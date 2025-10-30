@@ -1,4 +1,5 @@
 import type { Notifier } from '../../notifiers';
+import type { ClickhouseDatabase } from './clickhouse/ClickhouseDatabase';
 import type { DatabaseType } from './DatabaseType';
 import type { HealthStatus } from './HealthStatus';
 import type { PostgresqlDatabase } from './postgresql/PostgresqlDatabase';
@@ -9,6 +10,7 @@ export interface Database {
   type: DatabaseType;
 
   postgresql?: PostgresqlDatabase;
+  clickhouse?: ClickhouseDatabase;
 
   notifiers: Notifier[];
 

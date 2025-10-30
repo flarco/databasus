@@ -1,5 +1,7 @@
 This directory is needed only for development and CI\CD.
 
+## PostgreSQL Client Tools
+
 We have to download and install all the PostgreSQL versions from 13 to 18 locally.
 This is needed so we can call pg_dump, pg_dumpall, etc. on each version of the PostgreSQL database.
 
@@ -14,6 +16,21 @@ We have to install the following:
 - PostgreSQL 16
 - PostgreSQL 17
 - PostgreSQL 18
+
+## ClickHouse Client Tools
+
+We also need to install ClickHouse client tools for backup and restore operations.
+The following LTS versions are required:
+
+- ClickHouse 22.3
+- ClickHouse 22.8
+- ClickHouse 23.3
+- ClickHouse 23.8
+- ClickHouse 24.3
+
+**Note for macOS:** Since ClickHouse doesn't provide pre-built binaries for older versions on macOS,
+the install script downloads the latest stable ClickHouse binary and creates version-specific directories.
+The ClickHouse client maintains backward compatibility with older server versions.
 
 ## Installation
 
@@ -62,6 +79,9 @@ chmod +x download_macos.sh
 ## Manual Installation
 
 If something goes wrong with the automated scripts, install manually.
+
+### PostgreSQL Directory Structure
+
 The final directory structure should match:
 
 ```
@@ -79,9 +99,27 @@ For example:
 - `./tools/postgresql/postgresql-17/bin/pg_dump`
 - `./tools/postgresql/postgresql-18/bin/pg_dump`
 
+### ClickHouse Directory Structure
+
+The final directory structure should match:
+
+```
+./tools/clickhouse/clickhouse-{version}/bin/clickhouse-client
+```
+
+For example:
+
+- `./tools/clickhouse/clickhouse-22.3/bin/clickhouse-client`
+- `./tools/clickhouse/clickhouse-22.8/bin/clickhouse-client`
+- `./tools/clickhouse/clickhouse-23.3/bin/clickhouse-client`
+- `./tools/clickhouse/clickhouse-23.8/bin/clickhouse-client`
+- `./tools/clickhouse/clickhouse-24.3/bin/clickhouse-client`
+
 ## Usage
 
 After installation, you can use version-specific tools:
+
+### PostgreSQL
 
 ```bash
 # Windows
@@ -89,4 +127,14 @@ After installation, you can use version-specific tools:
 
 # Linux/MacOS
 ./postgresql/postgresql-15/bin/pg_dump --version
+```
+
+### ClickHouse
+
+```bash
+# Windows
+./clickhouse/clickhouse-23.8/bin/clickhouse-client.exe --version
+
+# Linux/MacOS
+./clickhouse/clickhouse-23.8/bin/clickhouse-client --version
 ```

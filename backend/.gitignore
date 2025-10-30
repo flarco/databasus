@@ -9,7 +9,7 @@ swagger/*
 swagger/docs.go
 swagger/swagger.json
 swagger/swagger.yaml
-postgresus-backend.exe
+databasus-backend.exe
 ui/build/*
 pgdata-for-restore/
 temp/

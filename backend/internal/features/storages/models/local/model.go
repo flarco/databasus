@@ -1,13 +1,13 @@
 package local_storage
 
 import (
+	"databasus-backend/internal/config"
+	files_utils "databasus-backend/internal/util/files"
 	"fmt"
 	"io"
 	"log/slog"
 	"os"
 	"path/filepath"
-	"postgresus-backend/internal/config"
-	files_utils "postgresus-backend/internal/util/files"
 
 	"github.com/google/uuid"
 )

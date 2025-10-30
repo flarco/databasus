@@ -1,11 +1,11 @@
 package config
 
 import (
+	env_utils "databasus-backend/internal/util/env"
+	"databasus-backend/internal/util/logger"
+	"databasus-backend/internal/util/tools"
 	"os"
 	"path/filepath"
-	env_utils "postgresus-backend/internal/util/env"
-	"postgresus-backend/internal/util/logger"
-	"postgresus-backend/internal/util/tools"
 	"strings"
 	"sync"
 
@@ -25,6 +25,7 @@ type EnvVariables struct {
 	DatabaseDsn          string            `env:"DATABASE_DSN"         required:"true"`
 	EnvMode              env_utils.EnvMode `env:"ENV_MODE"             required:"true"`
 	PostgresesInstallDir string            `env:"POSTGRES_INSTALL_DIR"`
+	ClickhouseInstallDir string            `env:"CLICKHOUSE_INSTALL_DIR"`
 
 	DataFolder string
 	TempFolder string
@@ -39,6 +40,10 @@ type EnvVariables struct {
 	TestPostgres16Port string `env:"TEST_POSTGRES_16_PORT"`
 	TestPostgres17Port string `env:"TEST_POSTGRES_17_PORT"`
 	TestPostgres18Port string `env:"TEST_POSTGRES_18_PORT"`
+
+	TestClickHouse22_3Port string `env:"TEST_CLICKHOUSE_22_3_PORT"`
+	TestClickHouse23_8Port string `env:"TEST_CLICKHOUSE_23_8_PORT"`
+	TestClickHouse24_3Port string `env:"TEST_CLICKHOUSE_24_3_PORT"`
 
 	TestMinioPort        string `env:"TEST_MINIO_PORT"`
 	TestMinioConsolePort string `env:"TEST_MINIO_CONSOLE_PORT"`
@@ -129,10 +134,13 @@ func loadEnvVariables() {
 	env.PostgresesInstallDir = filepath.Join(backendRoot, "tools", "postgresql")
 	tools.VerifyPostgresesInstallation(log, env.EnvMode, env.PostgresesInstallDir)
 
+	env.ClickhouseInstallDir = filepath.Join(backendRoot, "tools", "clickhouse")
+	tools.VerifyClickHouseInstallation(log, env.EnvMode, env.ClickhouseInstallDir)
+
 	// Store the data and temp folders one level below the root
-	// (projectRoot/postgresus-data -> /postgresus-data)
-	env.DataFolder = filepath.Join(filepath.Dir(backendRoot), "postgresus-data", "backups")
-	env.TempFolder = filepath.Join(filepath.Dir(backendRoot), "postgresus-data", "temp")
+	// (projectRoot/databasus-data -> /databasus-data)
+	env.DataFolder = filepath.Join(filepath.Dir(backendRoot), "databasus-data", "backups")
+	env.TempFolder = filepath.Join(filepath.Dir(backendRoot), "databasus-data", "temp")
 
 	if env.IsTesting {
 		if env.TestPostgres13Port == "" {
@@ -157,6 +165,19 @@ func loadEnvVariables() {
 		}
 		if env.TestPostgres18Port == "" {
 			log.Error("TEST_POSTGRES_18_PORT is empty")
+			os.Exit(1)
+		}
+
+		if env.TestClickHouse22_3Port == "" {
+			log.Error("TEST_CLICKHOUSE_22_3_PORT is empty")
+			os.Exit(1)
+		}
+		if env.TestClickHouse23_8Port == "" {
+			log.Error("TEST_CLICKHOUSE_23_8_PORT is empty")
+			os.Exit(1)
+		}
+		if env.TestClickHouse24_3Port == "" {
+			log.Error("TEST_CLICKHOUSE_24_3_PORT is empty")
 			os.Exit(1)
 		}
 

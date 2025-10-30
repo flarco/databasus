@@ -1,9 +1,10 @@
 package databases
 
 import (
+	"databasus-backend/internal/features/databases/databases/clickhouse"
+	"databasus-backend/internal/features/databases/databases/postgresql"
+	"databasus-backend/internal/storage"
 	"errors"
-	"postgresus-backend/internal/features/databases/databases/postgresql"
-	"postgresus-backend/internal/storage"
 
 	"github.com/google/uuid"
 	"gorm.io/gorm"
@@ -28,17 +29,24 @@ func (r *DatabaseRepository) Save(database *Database) (*Database, error) {
 
 			// Ensure DatabaseID is always set and never nil
 			database.Postgresql.DatabaseID = &database.ID
+		case DatabaseTypeClickHouse:
+			if database.ClickHouse == nil {
+				return errors.New("clickhouse configuration is required for ClickHouse database")
+			}
+
+			// Ensure DatabaseID is always set and never nil
+			database.ClickHouse.DatabaseID = &database.ID
 		}
 
 		if isNew {
 			if err := tx.Create(database).
-				Omit("Postgresql", "Notifiers").
+				Omit("Postgresql", "ClickHouse", "Notifiers").
 				Error; err != nil {
 				return err
 			}
 		} else {
 			if err := tx.Save(database).
-				Omit("Postgresql", "Notifiers").
+				Omit("Postgresql", "ClickHouse", "Notifiers").
 				Error; err != nil {
 				return err
 			}
@@ -55,6 +63,18 @@ func (r *DatabaseRepository) Save(database *Database) (*Database, error) {
 				}
 			} else {
 				if err := tx.Save(database.Postgresql).Error; err != nil {
+					return err
+				}
+			}
+		case DatabaseTypeClickHouse:
+			database.ClickHouse.DatabaseID = &database.ID
+			if database.ClickHouse.ID == uuid.Nil {
+				database.ClickHouse.ID = uuid.New()
+				if err := tx.Create(database.ClickHouse).Error; err != nil {
+					return err
+				}
+			} else {
+				if err := tx.Save(database.ClickHouse).Error; err != nil {
 					return err
 				}
 			}
@@ -83,6 +103,7 @@ func (r *DatabaseRepository) FindByID(id uuid.UUID) (*Database, error) {
 	if err := storage.
 		GetDb().
 		Preload("Postgresql").
+		Preload("ClickHouse").
 		Preload("Notifiers").
 		Where("id = ?", id).
 		First(&database).Error; err != nil {
@@ -98,6 +119,7 @@ func (r *DatabaseRepository) FindByUserID(userID uuid.UUID) ([]*Database, error)
 	if err := storage.
 		GetDb().
 		Preload("Postgresql").
+		Preload("ClickHouse").
 		Preload("Notifiers").
 		Where("user_id = ?", userID).
 		Order("CASE WHEN health_status = 'UNAVAILABLE' THEN 1 WHEN health_status = 'AVAILABLE' THEN 2 WHEN health_status IS NULL THEN 3 ELSE 4 END, name ASC").
@@ -126,6 +148,12 @@ func (r *DatabaseRepository) Delete(id uuid.UUID) error {
 			if err := tx.
 				Where("database_id = ?", id).
 				Delete(&postgresql.PostgresqlDatabase{}).Error; err != nil {
+				return err
+			}
+		case DatabaseTypeClickHouse:
+			if err := tx.
+				Where("database_id = ?", id).
+				Delete(&clickhouse.ClickHouseDatabase{}).Error; err != nil {
 				return err
 			}
 		}
@@ -158,6 +186,7 @@ func (r *DatabaseRepository) GetAllDatabases() ([]*Database, error) {
 	if err := storage.
 		GetDb().
 		Preload("Postgresql").
+		Preload("ClickHouse").
 		Preload("Notifiers").
 		Find(&databases).Error; err != nil {
 		return nil, err

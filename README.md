@@ -1,17 +1,18 @@
 <div align="center">
-  <img src="assets/logo.svg" style="margin-bottom: 20px;" alt="Postgresus Logo" width="250"/>
+  <img src="assets/logo.svg" style="margin-bottom: 20px;" alt="Databasus Logo" width="250"/>
 
-  <h3>PostgreSQL backup</h3>
-  <p>Free, open source and self-hosted solution for automated PostgreSQL backups. With multiple storage options and notifications</p>
+  <h3>Database backup solution</h3>
+  <p>Free, open source and self-hosted solution for automated database backups. Supports PostgreSQL and ClickHouse with multiple storage options and notifications</p>
   
   <!-- Badges -->
   [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-  [![Docker Pulls](https://img.shields.io/docker/pulls/rostislavdugin/postgresus?color=brightgreen)](https://hub.docker.com/r/rostislavdugin/postgresus)
-  [![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macos%20%7C%20windows-lightgrey)](https://github.com/RostislavDugin/postgresus)
+  [![Docker Pulls](https://img.shields.io/docker/pulls/flarco/databasus?color=brightgreen)](https://hub.docker.com/r/flarco/databasus)
+  [![Platform](https://img.shields.io/badge/platform-linux%20%7C%20macos%20%7C%20windows-lightgrey)](https://github.com/flarco/databasus)
   
   [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-13%20%7C%2014%20%7C%2015%20%7C%2016%20%7C%2017%20%7C%2018-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-  [![Self Hosted](https://img.shields.io/badge/self--hosted-yes-brightgreen)](https://github.com/RostislavDugin/postgresus)
-  [![Open Source](https://img.shields.io/badge/open%20source-❤️-red)](https://github.com/RostislavDugin/postgresus)
+  [![ClickHouse](https://img.shields.io/badge/ClickHouse-22.3%20%7C%2022.8%20%7C%2023.3%20%7C%2023.8%20%7C%2024.3-FFCC01?logo=clickhouse&logoColor=black)](https://clickhouse.com/)
+  [![Self Hosted](https://img.shields.io/badge/self--hosted-yes-brightgreen)](https://github.com/flarco/databasus)
+  [![Open Source](https://img.shields.io/badge/open%20source-❤️-red)](https://github.com/flarco/databasus)
   
   <p>
     <a href="#-features">Features</a> •
@@ -22,10 +23,10 @@
   </p>
 
   <p style="margin-top: 20px; margin-bottom: 20px; font-size: 1.2em;">
-    <a href="https://postgresus.com" target="_blank"><strong>🌐 Postgresus website</strong></a>
+    <a href="https://postgresus.com" target="_blank"><strong>🌐 Databasus website</strong></a>
   </p>
   
-  <img src="assets/dashboard.svg" alt="Postgresus Dashboard" width="800"/>
+  <img src="assets/dashboard.svg" alt="Databasus Dashboard" width="800"/>
   
  
 </div>
@@ -52,11 +53,18 @@
 - **Real-time updates**: Success and failure notifications
 - **Team integration**: Perfect for DevOps workflows
 
-### 🐘 **PostgreSQL Support**
+### 🗄️ **Database Support**
 
+**PostgreSQL:**
 - **Multiple versions**: PostgreSQL 13, 14, 15, 16, 17 and 18
 - **SSL support**: Secure connections available
 - **Easy restoration**: One-click restore from any backup
+
+**ClickHouse:**
+- **LTS versions**: ClickHouse 22.3, 22.8, 23.3, 23.8, 24.3
+- **Native BACKUP/RESTORE**: Uses ClickHouse built-in commands for optimal performance
+- **Secure connections**: Native protocol support (port 9000/9440)
+- **Version compatibility**: Automatic validation during restore
 
 ### 🐳 **Self-Hosted & Secure**
 
@@ -66,51 +74,51 @@
 
 ### 📦 Installation
 
-You have three ways to install Postgresus:
+You have three ways to install Databasus:
 
 - Script (recommended)
 - Simple Docker run
 - Docker Compose setup
 
-<img src="assets/healthchecks.svg" alt="Postgresus Dashboard" width="800"/>
+<img src="assets/healthchecks.svg" alt="Databasus Dashboard" width="800"/>
 
 ---
 
 ## 📦 Installation
 
-You have three ways to install Postgresus: automated script (recommended), simple Docker run, or Docker Compose setup.
+You have three ways to install Databasus: automated script (recommended), simple Docker run, or Docker Compose setup.
 
 ### Option 1: Automated Installation Script (Recommended, Linux only)
 
 The installation script will:
 
 - ✅ Install Docker with Docker Compose(if not already installed)
-- ✅ Set up Postgresus
+- ✅ Set up Databasus
 - ✅ Configure automatic startup on system reboot
 
 ```bash
 sudo apt-get install -y curl && \
-sudo curl -sSL https://raw.githubusercontent.com/RostislavDugin/postgresus/refs/heads/main/install-postgresus.sh \
+sudo curl -sSL https://raw.githubusercontent.com/flarco/databasus/refs/heads/main/install-postgresus.sh \
 | sudo bash
 ```
 
 ### Option 2: Simple Docker Run
 
-The easiest way to run Postgresus with embedded PostgreSQL:
+The easiest way to run Databasus with embedded PostgreSQL:
 
 ```bash
 docker run -d \
   --name postgresus \
   -p 4005:4005 \
-  -v ./postgresus-data:/postgresus-data \
+  -v ./databasus-data:/databasus-data \
   --restart unless-stopped \
-  rostislavdugin/postgresus:latest
+  flarco/databasus:latest
 ```
 
 This single command will:
 
-- ✅ Start Postgresus
-- ✅ Store all data in `./postgresus-data` directory
+- ✅ Start Databasus
+- ✅ Store all data in `./databasus-data` directory
 - ✅ Automatically restart on system reboot
 
 ### Option 3: Docker Compose Setup
@@ -123,11 +131,11 @@ version: "3"
 services:
   postgresus:
     container_name: postgresus
-    image: rostislavdugin/postgresus:latest
+    image: flarco/databasus:latest
     ports:
       - "4005:4005"
     volumes:
-      - ./postgresus-data:/postgresus-data
+      - ./databasus-data:/databasus-data
     restart: unless-stopped
 ```
 
@@ -147,7 +155,7 @@ docker compose up -d
 4. **Set database connection**: Enter your PostgreSQL credentials and connection details
 5. **Choose storage**: Select where to store your backups (local, S3, Google Drive, etc.)
 6. **Add notifications** (optional): Configure email, Telegram, Slack, or webhook notifications
-7. **Save and start**: Postgresus will validate settings and begin the backup schedule
+7. **Save and start**: Databasus will validate settings and begin the backup schedule
 
 ### 🔑 Resetting Admin Password
 

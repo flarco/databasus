@@ -64,3 +64,62 @@ func IsBackupDbVersionHigherThanRestoreDbVersion(
 
 	return backupDbVersionInt > restoreDbVersionInt
 }
+
+// ClickHouse types
+type ClickHouseVersion string
+
+const (
+	ClickHouseVersion22_3 ClickHouseVersion = "22.3"
+	ClickHouseVersion22_8 ClickHouseVersion = "22.8"
+	ClickHouseVersion23_3 ClickHouseVersion = "23.3"
+	ClickHouseVersion23_8 ClickHouseVersion = "23.8"
+	ClickHouseVersion24_3 ClickHouseVersion = "24.3"
+)
+
+type ClickHouseExecutable string
+
+const (
+	ClickHouseExecutableClient ClickHouseExecutable = "clickhouse-client"
+)
+
+func GetClickHouseVersionEnum(version string) ClickHouseVersion {
+	switch version {
+	case "22.3":
+		return ClickHouseVersion22_3
+	case "22.8":
+		return ClickHouseVersion22_8
+	case "23.3":
+		return ClickHouseVersion23_3
+	case "23.8":
+		return ClickHouseVersion23_8
+	case "24.3":
+		return ClickHouseVersion24_3
+	default:
+		panic(fmt.Sprintf("invalid clickhouse version: %s", version))
+	}
+}
+
+func IsBackupClickHouseVersionHigherThanRestoreVersion(
+	backupDbVersion, restoreDbVersion ClickHouseVersion,
+) bool {
+	// Parse version strings like "22.3" -> major=22, minor=3
+	backupMajor, backupMinor := parseClickHouseVersion(string(backupDbVersion))
+	restoreMajor, restoreMinor := parseClickHouseVersion(string(restoreDbVersion))
+
+	if backupMajor > restoreMajor {
+		return true
+	}
+	if backupMajor == restoreMajor && backupMinor > restoreMinor {
+		return true
+	}
+	return false
+}
+
+func parseClickHouseVersion(version string) (major, minor int) {
+	var err error
+	n, _ := fmt.Sscanf(version, "%d.%d", &major, &minor)
+	if n != 2 || err != nil {
+		panic(fmt.Sprintf("invalid clickhouse version format: %s", version))
+	}
+	return major, minor
+}

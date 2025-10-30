@@ -1,8 +1,8 @@
 package postgres_monitoring_metrics
 
 import (
+	"databasus-backend/internal/features/users"
 	"net/http"
-	"postgresus-backend/internal/features/users"
 
 	"github.com/gin-gonic/gin"
 )

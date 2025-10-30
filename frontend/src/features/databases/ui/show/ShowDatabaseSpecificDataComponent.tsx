@@ -1,4 +1,9 @@
-import { type Database, DatabaseType, PostgresqlVersion } from '../../../../entity/databases';
+import {
+  ClickhouseVersion,
+  type Database,
+  DatabaseType,
+  PostgresqlVersion,
+} from '../../../../entity/databases';
 
 interface Props {
   database: Database;
@@ -6,6 +11,7 @@ interface Props {
 
 const databaseTypeLabels = {
   [DatabaseType.POSTGRES]: 'PostgreSQL',
+  [DatabaseType.CLICKHOUSE]: 'ClickHouse',
 };
 
 const postgresqlVersionLabels = {
@@ -15,6 +21,14 @@ const postgresqlVersionLabels = {
   [PostgresqlVersion.PostgresqlVersion16]: '16',
   [PostgresqlVersion.PostgresqlVersion17]: '17',
   [PostgresqlVersion.PostgresqlVersion18]: '18',
+};
+
+const clickhouseVersionLabels = {
+  [ClickhouseVersion.ClickhouseVersion22_3]: '22.3',
+  [ClickhouseVersion.ClickhouseVersion22_8]: '22.8',
+  [ClickhouseVersion.ClickhouseVersion23_3]: '23.3',
+  [ClickhouseVersion.ClickhouseVersion23_8]: '23.8',
+  [ClickhouseVersion.ClickhouseVersion24_3]: '24.3',
 };
 
 export const ShowDatabaseSpecificDataComponent = ({ database }: Props) => {
@@ -64,6 +78,49 @@ export const ShowDatabaseSpecificDataComponent = ({ database }: Props) => {
           <div className="mb-1 flex w-full items-center">
             <div className="min-w-[150px]">Use HTTPS</div>
             <div>{database.postgresql?.isHttps ? 'Yes' : 'No'}</div>
+          </div>
+        </>
+      )}
+
+      {database.type === DatabaseType.CLICKHOUSE && (
+        <>
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">CH version</div>
+            <div>
+              {database.clickhouse?.version
+                ? clickhouseVersionLabels[database.clickhouse.version]
+                : ''}
+            </div>
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px] break-all">Host</div>
+            <div>{database.clickhouse?.host || ''}</div>
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">Port</div>
+            <div>{database.clickhouse?.port || ''}</div>
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">Username</div>
+            <div>{database.clickhouse?.username || ''}</div>
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">Password</div>
+            <div>{database.clickhouse?.password ? '*********' : ''}</div>
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">DB name</div>
+            <div>{database.clickhouse?.database || ''}</div>
+          </div>
+
+          <div className="mb-1 flex w-full items-center">
+            <div className="min-w-[150px]">Use Secure Connection</div>
+            <div>{database.clickhouse?.isSecure ? 'Yes' : 'No'}</div>
           </div>
         </>
       )}

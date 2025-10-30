@@ -1,9 +1,9 @@
 package user_repositories
 
 import (
+	user_models "databasus-backend/internal/features/users/models"
+	"databasus-backend/internal/storage"
 	"errors"
-	user_models "postgresus-backend/internal/features/users/models"
-	"postgresus-backend/internal/storage"
 
 	"github.com/google/uuid"
 	"gorm.io/gorm"

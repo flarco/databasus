@@ -13,12 +13,12 @@ import (
 	"strings"
 	"time"
 
-	"postgresus-backend/internal/config"
-	backups_config "postgresus-backend/internal/features/backups/config"
-	"postgresus-backend/internal/features/databases"
-	pgtypes "postgresus-backend/internal/features/databases/databases/postgresql"
-	"postgresus-backend/internal/features/storages"
-	"postgresus-backend/internal/util/tools"
+	"databasus-backend/internal/config"
+	backups_config "databasus-backend/internal/features/backups/config"
+	"databasus-backend/internal/features/databases"
+	pgtypes "databasus-backend/internal/features/databases/databases/postgresql"
+	"databasus-backend/internal/features/storages"
+	"databasus-backend/internal/util/tools"
 
 	"github.com/google/uuid"
 )
@@ -110,7 +110,7 @@ func (uc *CreatePostgresqlBackupUsecase) streamToStorage(
 ) error {
 	uc.logger.Info("Streaming PostgreSQL backup to storage", "pgBin", pgBin, "args", args)
 
-	// if backup not fit into 23 hours, Postgresus
+	// if backup not fit into 23 hours, Databasus
 	// seems not to work for such database size
 	ctx, cancel := context.WithTimeout(context.Background(), 23*time.Hour)
 	defer cancel()

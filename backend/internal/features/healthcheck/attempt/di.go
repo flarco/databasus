@@ -1,11 +1,11 @@
 package healthcheck_attempt
 
 import (
-	"postgresus-backend/internal/features/databases"
-	healthcheck_config "postgresus-backend/internal/features/healthcheck/config"
-	"postgresus-backend/internal/features/notifiers"
-	"postgresus-backend/internal/features/users"
-	"postgresus-backend/internal/util/logger"
+	"databasus-backend/internal/features/databases"
+	healthcheck_config "databasus-backend/internal/features/healthcheck/config"
+	"databasus-backend/internal/features/notifiers"
+	"databasus-backend/internal/features/users"
+	"databasus-backend/internal/util/logger"
 )
 
 var healthcheckAttemptRepository = &HealthcheckAttemptRepository{}

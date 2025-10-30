@@ -1,4 +1,4 @@
-# How to add new notifier to Postgresus (Discord, Slack, Telegram, Email, Webhook, etc.)
+# How to add new notifier to Databasus (Discord, Slack, Telegram, Email, Webhook, etc.)
 
 ## Backend part
 

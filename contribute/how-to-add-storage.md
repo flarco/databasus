@@ -1,4 +1,4 @@
-# How to add new storage to Postgresus (S3, FTP, Google Drive, NAS, etc.)
+# How to add new storage to Databasus (S3, FTP, Google Drive, NAS, etc.)
 
 ## Backend part
 

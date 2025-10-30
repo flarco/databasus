@@ -113,3 +113,49 @@ services:
       -s "backups;/shared;yes;no;no;testuser"
       -p
     container_name: test-nas
+
+  # Test ClickHouse containers
+  test-clickhouse-22-3:
+    image: clickhouse/clickhouse-server:22.3
+    ports:
+      - "${TEST_CLICKHOUSE_22_3_PORT}:9000"
+    environment:
+      - CLICKHOUSE_DB=testdb
+      - CLICKHOUSE_USER=testuser
+      - CLICKHOUSE_PASSWORD=testpassword
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    container_name: test-clickhouse-22-3
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+
+  test-clickhouse-23-8:
+    image: clickhouse/clickhouse-server:23.8
+    ports:
+      - "${TEST_CLICKHOUSE_23_8_PORT}:9000"
+    environment:
+      - CLICKHOUSE_DB=testdb
+      - CLICKHOUSE_USER=testuser
+      - CLICKHOUSE_PASSWORD=testpassword
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    container_name: test-clickhouse-23-8
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+
+  test-clickhouse-24-3:
+    image: clickhouse/clickhouse-server:24.3
+    ports:
+      - "${TEST_CLICKHOUSE_24_3_PORT}:9000"
+    environment:
+      - CLICKHOUSE_DB=testdb
+      - CLICKHOUSE_USER=testuser
+      - CLICKHOUSE_PASSWORD=testpassword
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    container_name: test-clickhouse-24-3
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144

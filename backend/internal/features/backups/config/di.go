@@ -1,9 +1,9 @@
 package backups_config
 
 import (
-	"postgresus-backend/internal/features/databases"
-	"postgresus-backend/internal/features/storages"
-	"postgresus-backend/internal/features/users"
+	"databasus-backend/internal/features/databases"
+	"databasus-backend/internal/features/storages"
+	"databasus-backend/internal/features/users"
 )
 
 var backupConfigRepository = &BackupConfigRepository{}

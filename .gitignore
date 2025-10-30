@@ -1,7 +1,9 @@
 postgresus_data/
-postgresus-data/
+databasus-data/
 .env
 pgdata/
 docker-compose.yml
 node_modules/
 .idea
+CLAUDE.md
+.github/copilot-instructions.md
